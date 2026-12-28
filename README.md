@@ -1,5 +1,5 @@
-<div align="center">
-  <h1>🎬 CreatorDesk</h1>
+﻿<div align="center">
+  <h1>ðŸŽ¬ CreatorDesk</h1>
   <p><b>An AI-powered, autonomous short-form video editing pipeline.</b></p>
 
   <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" />
@@ -12,13 +12,13 @@
 
 <br/>
 
-## 📖 Overview
+## ðŸ“– Overview
 
 CreatorDesk takes raw long-form video, transcribes it, uses a local LLM to find the most viral 60+ second moments, and renders them into vertical (9:16) TikTok/Reels-ready clips with dynamic captions and zoom effects.
 
 > *"I built this to solve the bottleneck of manual short-form editing, leveraging local AI to run entirely offline and eliminate API costs."*
 
-## 📸 Screenshots
+## ðŸ“¸ Screenshots
 
 <div align="center">
   <img src="https://github.com/user-attachments/assets/53c0d8d2-0a0c-4573-b102-ddc5e6fb1faa" alt="CreatorDesk Dashboard" width="80%" />
@@ -26,15 +26,15 @@ CreatorDesk takes raw long-form video, transcribes it, uses a local LLM to find 
 
 <br/>
 
-## ✨ Key Features
+## âœ¨ Key Features
 
-- **🧠 AI Clip Selection:** Uses a local Map-Reduce chunking strategy to analyze entire videos without blowing up the context window.
-- **💰 Monetization Ready:** Enforces a minimum 60-second duration for every clip to qualify for TikTok Creator Rewards.
-- **🎥 Dynamic Rendering:** Uses FFmpeg to crop to 9:16, apply a slow Ken Burns zoom, and burn in dynamic ASS karaoke captions.
-- **💻 Modern Dashboard:** A React + Vite + Tailwind CSS UI with live status polling and clip filtering.
-- **🤖 Autonomous Agents:** Configured with the root `AGENTS.md`, custom Microagents, and Stop Hooks to allow AI to safely contribute to the codebase.
+- **ðŸ§  AI Clip Selection:** Uses a local Map-Reduce chunking strategy to analyze entire videos without blowing up the context window.
+- **ðŸ’° Monetization Ready:** Enforces a minimum 60-second duration for every clip to qualify for TikTok Creator Rewards.
+- **ðŸŽ¥ Dynamic Rendering:** Uses FFmpeg to crop to 9:16, apply a slow Ken Burns zoom, and burn in dynamic ASS karaoke captions.
+- **ðŸ’» Modern Dashboard:** A React + Vite + Tailwind CSS UI with live status polling and clip filtering.
+- **ðŸ¤– Autonomous Agents:** Configured with the root `AGENTS.md`, custom Microagents, and Stop Hooks to allow AI to safely contribute to the codebase.
 
-## 🏗️ Architecture Overview
+## ðŸ—ï¸ Architecture Overview
 
 CreatorDesk runs two parallel pipelines:
 
@@ -42,7 +42,7 @@ CreatorDesk runs two parallel pipelines:
 2. **Video Pipeline:** The original video is processed simultaneously. The moments identified by the audio pipeline guide the clipping process.
 3. **Final Assembly:** Clips are rendered vertically (9:16) with dynamic effects, captions, and zoom, ready for platform distribution.
 
-## 🛠️ Tech Stack
+## ðŸ› ï¸ Tech Stack
 
 | Component | Technology |
 | :--- | :--- |
@@ -52,7 +52,7 @@ CreatorDesk runs two parallel pipelines:
 | **Audio Processing** | faster-whisper (VAD & Transcription) |
 | **Video Rendering** | FFmpeg, OpenCV |
 
-## 🚀 Local Setup
+## ðŸš€ Local Setup
 
 ### 1. Prerequisites
 
@@ -93,7 +93,7 @@ npm run dev
 
 Open your browser and navigate to `http://localhost:5173` (or the port Vite provides). The app connects to the backend API at `http://localhost:8001`.
 
-## 🧠 LLM model setup
+## ðŸ§  LLM model setup
 
 > The Ollama / port-8001 instructions above are legacy. The pipeline now uses a
 > local vLLM server as described here.
@@ -130,8 +130,8 @@ calibration dataset is `neuralmagic/calibration`). To obtain it:
    `python backend/quantize_meissa.py` (about 10-15 minutes). It writes the
    `meissa-7b-awq` directory.
 3. **Ensure the local vLLM runtime is present (prerequisite).** The
-   `services\vllm` directory — containing `start_vllm.bat` and the bundled
-   Python/vLLM runtime — is **gitignored** because it is too large for git
+   `services\vllm` directory â€” containing `start_vllm.bat` and the bundled
+   Python/vLLM runtime â€” is **gitignored** because it is too large for git
    (`services/vllm/` in `.gitignore`). A fresh clone therefore does not include
    it, and it must be present at the repository root before you run `start.bat`;
    otherwise the launcher has no vLLM server to start. The layout expected by
@@ -139,16 +139,16 @@ calibration dataset is `neuralmagic/calibration`). To obtain it:
    from a bundled **Python 3.13** on native Windows (no WSL/Docker) and serves
    the OpenAI-compatible API on port **8002**.
 
-   > **Runtime setup: TBD** — the exact procedure for creating this bundled
+   > **Runtime setup: TBD** â€” the exact procedure for creating this bundled
    > runtime (install commands / bootstrap script) is not documented in this
    > repository. No install commands are given here; only the facts stated
    > above are known.
 4. Point `VLLM_MODEL` at that directory (or rely on the fallback) and run
    `start.bat`.
 
-> **Download link for the pre-quantized `meissa-7b-awq` build: TBD** — the AWQ
+> **Download link for the pre-quantized `meissa-7b-awq` build: TBD** â€” the AWQ
 > artifact itself is not published in this repository; reproduce it with the
-> script above. **License:** none documented in this repository — check the base
+> script above. **License:** none documented in this repository â€” check the base
 > model's Hugging Face card before use.
 
 **Using a different OpenAI-compatible model.** Point `VLLM_MODEL` at any model
@@ -159,7 +159,7 @@ The `OLLAMA_MODEL` value in `backend/app/core/config.py` is vestigial and no
 longer used by the vLLM pipeline. Keep the name consistent with what vLLM reports
 at `GET /v1/models`.
 
-## 🧩 Model files
+## ðŸ§© Model files
 
 The face-tracking stage needs a YOLOv8 face-detection weights file in addition
 to the LLM model described above. This file is **not part of the repository**
@@ -171,21 +171,20 @@ to the LLM model described above. This file is **not part of the repository**
   weights file elsewhere on your machine; that path is used instead of the
   default.
 - **Source / provenance:** the weights are a YOLOv8n face-detection model used
-  with the `ultralytics` YOLO library. **Download link: TBD** — no source URL
+  with the `ultralytics` YOLO library. **Download link: TBD** â€” no source URL
   or download instructions for this file are documented in the repository or
   its git history, so none are given here.
 
 If the file is missing, the face tracker falls back to a plain center crop
 (tracking is disabled) rather than failing.
 
-## 📂 Project Structure
+## ðŸ“‚ Project Structure
 
 - **`backend/`**: FastAPI application (Python, uvicorn)
 - **`frontend/`**: React dashboard (npm, vite)
 - **`backend/app/api/`**: API route handlers
 - **`backend/app/services/`**: Core business logic (llm, render, whisper)
 - **`frontend/src/`**: React components, API wrappers
-- **`.openhands/`**: Agent skills, setup scripts, hooks
 - **`AGENTS.md`**: root AI agent configuration guide
 
 ---

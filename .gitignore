@@ -1,4 +1,4 @@
-# Dependencies
+﻿# Dependencies
 node_modules/
 frontend/node_modules/
 backend/venv/
@@ -56,7 +56,6 @@ services/vllm/
 GOAL.txt
 
 # Agent logs and build outputs
-.openhands/
 frontend/dist/
 dist/
 
@@ -98,7 +97,6 @@ backend/assets/models/deploy.prototxt
 
 # One-off host scripts that contain personal/absolute developer paths.
 # Kept locally for reference but never published.
-Start-OpenHands.bat
 backend/fix_paths.py
 script.py
 
