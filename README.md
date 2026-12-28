@@ -185,7 +185,6 @@ If the file is missing, the face tracker falls back to a plain center crop
 - **`backend/app/api/`**: API route handlers
 - **`backend/app/services/`**: Core business logic (llm, render, whisper)
 - **`frontend/src/`**: React components, API wrappers
-- **`.openhands/`**: Agent skills, setup scripts, hooks
 - **`AGENTS.md`**: root AI agent configuration guide
 
 ---
